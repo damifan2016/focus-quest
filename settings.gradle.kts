@@ -16,4 +16,3 @@ dependencyResolutionManagement {
 
 rootProject.name = "FocusQuest"
 include(":app")
-include(":lucky-number-helper")
