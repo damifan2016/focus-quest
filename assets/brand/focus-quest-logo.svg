@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Focus Quest app icon">
+  <rect width="512" height="512" rx="112" fill="#151C2E"/>
+  <circle cx="256" cy="256" r="160" fill="none" stroke="#F6C453" stroke-width="34"/>
+  <path d="M160 300 224 236l46 46 88-108" fill="none" stroke="#FFFFFF" stroke-width="28" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M358 174 346 245 294 196Z" fill="#F6C453"/>
+  <rect x="232" y="94" width="48" height="54" rx="12" fill="#FFFFFF"/>
+  <path d="M188 116 148 142l25 38 40-26Z" fill="#FFFFFF"/>
+  <circle cx="256" cy="256" r="34" fill="#F6C453"/>
+  <circle cx="256" cy="256" r="12" fill="#151C2E"/>
+</svg>
