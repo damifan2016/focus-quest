@@ -1,46 +1,75 @@
-# Android App Build Room
+# Focus Quest
 
-This workspace is the operating system for building and releasing an Android app with an AI-assisted team.
+Focus Quest is a lightweight Android focus timer that turns daily tasks into short quests.
 
-The app idea is still open, but the first recommended direction is:
+The app helps users create a task, start a focus session, complete the session, and build momentum through XP, streaks, levels, and simple progress feedback.
 
-> A high-frequency Android utility with light AI or game-like retention, built quickly, shipped to Google Play, and improved through small ticket batches.
+## MVP
 
-The team setup uses tickets, agent roles, and release checklists so we can move like a small product team instead of a single scattered chat.
+- Task list for current focus goals.
+- Focus timer with start, pause, reset, and completion recording.
+- Timer presets for common work/break rhythms.
+- Local progress tracking for sessions, streak, XP, and level.
+- Simple gamified feedback without accounts, ads, or cloud sync.
 
-## Team Roles
+## Tech Stack
 
-- PM Agent: product direction, scope, roadmap, ticket writing.
-- Android Dev Agent: Kotlin, Jetpack Compose, local storage, app architecture.
-- AI/Backend Agent: prompts, API integration, backend needs, cost controls.
-- QA Agent: acceptance criteria, test cases, regression checks.
-- Release/Growth Agent: Play Store listing, ASO, screenshots, pricing, launch plan.
+- Native Android
+- Kotlin
+- Jetpack Compose
+- Gradle
+- Local-only app state
 
-## Workflow
+## Project Structure
 
-1. Choose the first app idea.
-2. PM Agent creates the MVP spec and ticket backlog.
-3. Android Dev Agent implements tickets.
-4. QA Agent reviews behavior and test coverage.
-5. Release/Growth Agent prepares Google Play assets and launch checklist.
-6. We ship a small version, then iterate from analytics and reviews.
+- `app/` - Focus Quest Android app source.
+- `docs/` - product brief, backlog, QA notes, Play Store draft, release checklist, and privacy policy.
+- `assets/brand/` - app branding and Play Store icon assets.
+- `scripts/` - local QA helper scripts.
+- `release/focus-quest-0.1.0/` - release notes and store-copy artifacts. Signed binaries are ignored.
 
-## Current Docs
+## Development
 
-- [Team roles](./docs/TEAM_ROLES.md)
-- [Development workflow](./docs/DEV_WORKFLOW.md)
-- [Ticket system](./docs/TICKET_SYSTEM.md)
-- [First app decision framework](./docs/FIRST_APP_IDEAS.md)
-- [Release checklist](./docs/RELEASE_CHECKLIST.md)
-- [Focus Quest backlog](./docs/BACKLOG_FOCUS_QUEST.md)
-- [QA status](./docs/QA_STATUS.md)
-- [Play Store draft](./docs/PLAY_STORE_DRAFT.md)
-- [Play Store release prep](./docs/PLAY_STORE_RELEASE_PREP.md)
-- [Release signing](./docs/RELEASE_SIGNING.md)
-- [App factory playbook](./docs/APP_FACTORY_PLAYBOOK.md)
-
-## QA Command
+Run the local QA script:
 
 ```bash
 scripts/qa_check.sh
 ```
+
+Build a debug APK:
+
+```bash
+./gradlew :app:assembleDebug
+```
+
+Install a debug APK on a connected Android device:
+
+```bash
+./gradlew :app:installDebug
+```
+
+Build a release bundle:
+
+```bash
+./gradlew :app:bundleRelease
+```
+
+Release signing is configured through environment variables:
+
+- `FOCUS_QUEST_STORE_FILE`
+- `FOCUS_QUEST_STORE_PASSWORD`
+- `FOCUS_QUEST_KEY_ALIAS`
+- `FOCUS_QUEST_KEY_PASSWORD`
+
+Keystores, signed APK/AAB files, local device screenshots, and build caches are intentionally ignored by Git.
+
+## Release Docs
+
+- [Product brief](./docs/FOCUS_QUEST_BRIEF.md)
+- [Backlog](./docs/BACKLOG_FOCUS_QUEST.md)
+- [QA status](./docs/QA_STATUS.md)
+- [Play Store draft](./docs/PLAY_STORE_DRAFT.md)
+- [Play Store release prep](./docs/PLAY_STORE_RELEASE_PREP.md)
+- [Privacy policy](./docs/PRIVACY_POLICY.md)
+- [Release signing](./docs/RELEASE_SIGNING.md)
+- [Release checklist](./docs/RELEASE_CHECKLIST.md)
